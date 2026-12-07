@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# 运行产物（make rebuild 会重新生成，绝不进仓库：
+# 旧版把 .cache/index.json 提交进仓库正是检索失效的根因之一）
+starter/var/
+starter/.cache/
+
+# 本地运行痕迹
+starter/server.log
+starter/server.err.log
+starter/server.pid
+
+# 评测脚本输出
+report.json
+report.md
