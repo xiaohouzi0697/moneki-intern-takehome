@@ -15,7 +15,7 @@ from kbqa.loader import load_knowledge_base
 def test_health_kb_docs_counts_indexed_documents(client):
     settings = load_settings()
     body = client.get("/api/health").json()
-    expected = len(load_knowledge_base(Path(settings.kb_dir)))
+    expected = len(load_knowledge_base(Path(settings.kb_dir))[0])
     file_count = sum(1 for p in Path(settings.kb_dir).rglob("*") if p.is_file())
     assert body["kb_docs"] == expected, (
         "kb_docs 必须等于实际进索引的文档数 %d，而不是目录文件数 %d" % (expected, file_count)
