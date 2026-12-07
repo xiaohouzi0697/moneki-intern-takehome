@@ -41,15 +41,17 @@ def _kb(tmp_path):
 
 
 def test_txt_and_html_documents_loaded(tmp_path):
-    docs = load_knowledge_base(_kb(tmp_path))
+    docs, _warnings = load_knowledge_base(_kb(tmp_path))
     ids = {d.doc_id for d in docs}
     assert ids == {"KB-900", "KB-901", "KB-902"}, "md/txt/html 三种格式必须都能进索引"
     assert all(d.fmt in ("md", "txt", "html") for d in docs)
 
 
 def test_html_visible_text_extracted(tmp_path):
-    docs = {d.doc_id: d for d in load_knowledge_base(_kb(tmp_path))}
-    assert "发票" in docs["KB-902"].text
+    docs, _warnings = load_knowledge_base(_kb(tmp_path))
+    by_id = {d.doc_id: d for d in docs}
+    by_id = {d.doc_id: d for d in docs}
+    assert "发票" in by_id["KB-902"].text
 
 
 def test_long_document_has_multiple_chunks(tmp_path):
